@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Discovery & Search Hub</title>
+    <title>Global Discovery Hub</title>
+    <!-- Custom Browser Tab Logo (Favicon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='46' fill='url(%23g)'/%3E%3Ccircle cx='44' cy='44' r='19' fill='none' stroke='white' stroke-width='8'/%3E%3Cline x1='58' y1='58' x2='76' y2='76' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
     <style>
         body { font-family: 'Segoe UI', Arial, sans-serif; background: #0b0f19; color: #f1f5f9; margin: 0; padding: 20px; }
         .container { max-width: 1100px; margin: auto; }
-        h1 { text-align: center; color: #38bdf8; margin-bottom: 5px; }
-        p.subtitle { text-align: center; color: #94a3b8; margin-bottom: 25px; }
+        .brand-header { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 6px; }
+        .brand-header h1 { color: #38bdf8; margin: 0; font-size: 28px; }
+        p.subtitle { text-align: center; color: #94a3b8; margin-top: 0; margin-bottom: 25px; }
         form { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; background: #1e293b; padding: 20px; border-radius: 12px; }
         input, select { padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; font-size: 15px; }
         input { flex: 1; min-width: 250px; }
@@ -42,17 +45,32 @@
 </head>
 <body>
     <div class="container">
-        <h1>Global Discovery & Search Engine</h1>
+        <!-- Website Header with Custom Brand Logo -->
+        <div class="brand-header">
+            <svg width="44" height="44" viewBox="0 0 100 100">
+                <defs>
+                    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="100%" stop-color="#0284c7"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="46" fill="url(#logoGrad)"/>
+                <circle cx="44" cy="44" r="19" fill="none" stroke="#ffffff" stroke-width="8"/>
+                <line x1="58" y1="58" x2="76" y2="76" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+            <h1>Global Discovery Hub</h1>
+        </div>
         <p class="subtitle">Watch & Explore Inside the App — YouTube, Social Media & Hidden Web Resources</p>
         
         <form method="POST">
-            <input type="text" name="topic" placeholder="Course, Movie, Tutorial, Product..." value="{{ topic }}" required>
+            <input type="text" name="topic" placeholder="Course, Movie, Drama, Tutorial, Product..." value="{{ topic }}" required>
             
             <select name="content_type">
                 <option value="all" {% if content_type == 'all' %}selected{% endif %}>Any Content</option>
                 <option value="free course" {% if content_type == 'free course' %}selected{% endif %}>Course</option>
                 <option value="tutorial" {% if content_type == 'tutorial' %}selected{% endif %}>Tutorial</option>
-                <option value="full movie" {% if content_type == 'full movie' %}selected{% endif %}>Movie</option>
+                <option value="full movie" {% if content_type == 'full movie' %}selected{% endif %}>Movie (Real Full Only)</option>
+                <option value="drama" {% if content_type == 'drama' %}selected{% endif %}>Drama (Full Episode)</option>
                 <option value="review" {% if content_type == 'review' %}selected{% endif %}>Product / Review</option>
             </select>
 
@@ -63,15 +81,6 @@
                 <option value="reddit" {% if platform == 'reddit' %}selected{% endif %}>Reddit Hidden Gems</option>
                 <option value="telegram" {% if platform == 'telegram' %}selected{% endif %}>Telegram Public Channels</option>
             </select>
-
-                        <select name="content_type">
-                <option value="all" {% if content_type == 'all' %}selected{% endif %}>Any Content</option>
-                <option value="free course" {% if content_type == 'free course' %}selected{% endif %}>Course</option>
-                <option value="tutorial" {% if content_type == 'tutorial' %}selected{% endif %}>Tutorial</option>
-                <option value="full movie" {% if content_type == 'full movie' %}selected{% endif %}>Movie (Real Full Only)</option>
-                <option value="drama" {% if content_type == 'drama' %}selected{% endif %}>Drama (Full Episode)</option>
-                <option value="review" {% if content_type == 'review' %}selected{% endif %}>Product / Review</option>
-                </select>
 
             <button type="submit">Discover Now</button>
         </form>
@@ -137,57 +146,3 @@
                 </div>
             </div>
             <div class="iframe-container">
-                <iframe id="playerFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                <div id="webPreviewBox" class="web-preview-box">
-                    <h2 id="previewHeading" style="border:none; margin-top:0;"></h2>
-                    <p id="previewText"></p>
-                    <a id="previewLaunchBtn" href="#" target="_blank" class="btn-action" style="padding: 12px 24px; font-size: 15px;">Visit Original Platform ↗</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function openPlayer(el) {
-            const type = el.getAttribute("data-type");
-            const target = el.getAttribute("data-target");
-            const title = el.getAttribute("data-title");
-            const originalUrl = el.getAttribute("data-url");
-            const snippet = el.getAttribute("data-snippet") || "";
-
-            const modal = document.getElementById("playerModal");
-            const frame = document.getElementById("playerFrame");
-            const previewBox = document.getElementById("webPreviewBox");
-
-            document.getElementById("modalTitle").textContent = title;
-            document.getElementById("externalLink").href = originalUrl;
-
-            if (type === "yt") {
-                previewBox.style.display = "none";
-                frame.style.display = "block";
-                frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(target) + "?autoplay=1";
-            } else {
-                frame.src = "";
-                frame.style.display = "none";
-                previewBox.style.display = "flex";
-                document.getElementById("previewHeading").textContent = title;
-                document.getElementById("previewText").textContent = snippet;
-                document.getElementById("previewLaunchBtn").href = originalUrl;
-            }
-
-            modal.style.display = "flex";
-        }
-
-        function closePlayer(event) {
-            if (event.target.id === "playerModal") {
-                forceClose();
-            }
-        }
-
-        function forceClose() {
-            document.getElementById("playerModal").style.display = "none";
-            document.getElementById("playerFrame").src = "";
-        }
-    </script>
-</body>
-</html>
